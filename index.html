@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VIX His’ &amp; Her’s Beauty Studio</title>
-<meta name="claude:search" content="A demo website for VIX His’ &amp; Her’s Beauty Studio, a unisex beauty studio in Ikeja, Lagos, offering facials, nails, spa treatments and hairstyling. Visitors browse services and prices, meet the stylists with their star ratings, rate a stylist after a visit, browse a photo gallery of past work, and book an appointment in steps: pick a service, a stylist, a date and time, enter details and pay in naira with a dummy card form. A contact form hands messages to WhatsApp. Blush and wine colours, an arched photo hero, a two-column price menu, light and dark themes, and a my-bookings list.">
+<meta name="claude:search" content="A demo website for VIX His’ &amp; Her’s Beauty Studio, a unisex beauty studio in Ikeja, Lagos, offering facials, nails, spa treatments and hairstyling. Visitors browse services and prices, meet the stylists with their star ratings, rate a stylist after a visit, browse a photo gallery of past work, and book an appointment in steps: pick a service, a stylist, a date and time, enter details and pay in naira with a dummy card form. A contact form hands messages to WhatsApp. Blush and wine colours, an arched photo hero, a two-column price menu, and a my-bookings list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -14,9 +14,7 @@
    COLOUR white #fffaf9 ground, blush #f4d3cd fields, wine #5a1730 ink, coral #c8304a accent (night: same idea)
    TYPE   Marcellus for headings and prices, Jost for text
    LAYOUT hero copy left, arch right; info strip; menu in two columns; team; wine gallery; booking; footer */
-:root{color-scheme:light dark;--bg:light-dark(#fffaf9,#1c0f14);--ink:light-dark(#3a0f1f,#f8e7e9);--soft:light-dark(#765360,#c9a6af);--blush:light-dark(#f4d3cd,#3a1d26);--blush2:light-dark(#fbefec,#26141b);--wine:light-dark(#5a1730,#f1b8c2);--acc:light-dark(#c8304a,#ff7a8c);--card:light-dark(#fff,#24131a);--line:light-dark(#ead6d2,#43262f);--ok:light-dark(#1f7a55,#6fd3a6)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fffaf9;--ink:#3a0f1f;--soft:#765360;--blush:#f4d3cd;--blush2:#fbefec;--wine:#5a1730;--acc:#c8304a;--card:#fff;--line:#ead6d2;--ok:#1f7a55}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -47,13 +45,6 @@ nav .wrap{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:14px m
 .links{display:flex;gap:26px;flex-wrap:wrap;font-size:15px}
 .links a{text-decoration:none;color:var(--soft);padding-block:6px;border-bottom:1px solid transparent}
 .links a:hover{color:var(--ink);border-bottom-color:var(--acc)}
-.thm{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--wine);cursor:pointer;padding:0}
-.thm:hover{border-color:var(--wine)}
-.thm svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.thm .moon{fill:currentColor;stroke:none}
-.thm .sun{display:none}
-.dk .thm .sun{display:block}
-.dk .thm .moon{display:none}
 @media(max-width:900px){.links{display:none}nav .wrap{flex-wrap:nowrap;gap:14px}.logo{align-items:center}.logo span{line-height:1.2}}
 @media(max-width:560px){nav .btn{padding:0 16px}}
 /* hero */
@@ -226,7 +217,6 @@ footer .brand{font-size:30px}
 <nav><div class="wrap">
   <a class="logo" href="#top"><b style="font-weight:400;letter-spacing:.04em">VIX</b><span style="font-size:17px;color:var(--soft)">His’ &amp; Her’s Beauty Studio</span></a>
   <div class="links"><a href="#services">Services</a><a href="#team">Stylists</a><a href="#gallery">Gallery</a><a href="#mine">My bookings</a><a href="#contact">Contact</a></div>
-  <button class="thm" id="thm" type="button" aria-label="Switch to dark mode" title="Switch light or dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   <a class="btn" href="#book">Book now</a>
 </div></nav>
 
@@ -552,14 +542,6 @@ const drawMine=()=>{const list=[...store].sort((a,b)=>(a.date+pad(a.time)).local
 
 document.addEventListener('submit',e=>{const f=e.target.closest('.rate');if(!f)return;e.preventDefault();if(!rateVal)return;const b=store.find(x=>x.ref===f.dataset.ref);b.rating={stars:rateVal,text:f.querySelector('textarea').value.trim(),at:Date.now()};save();rateOpen=null;drawMine();drawPpl();if(S.step===1)draw()});
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').close()});
-// light / dark switch: follows the device until the visitor picks one, then remembers it
-{const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),btn=$('#thm');
- const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
- const paint=()=>{const d=isDark();root.classList.toggle('dk',d);btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
- try{const saved=localStorage.getItem('vix.theme');if(saved)root.dataset.theme=saved}catch(e){}
- paint();mq.addEventListener('change',paint);
- new MutationObserver(paint).observe(root,{attributes:true,attributeFilter:['data-theme']});
- btn.addEventListener('click',()=>{const next=isDark()?'light':'dark';root.dataset.theme=next;try{localStorage.setItem('vix.theme',next)}catch(e){}paint()})}
 // contact form: no backend yet, so it hands the message to WhatsApp
 $('#cform').addEventListener('submit',e=>{e.preventDefault();
  const nm=$('#cnm').value.trim(),ph=$('#cph').value.trim(),tp=$('#ctp').value,msg=$('#cmsg').value.trim();
